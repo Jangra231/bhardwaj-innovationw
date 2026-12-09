@@ -46,12 +46,25 @@ export async function getDbDriver(): Promise<DbDriver> {
     cachedMongodb = {
       mode: "mongodb",
       async insertEnquiry(record) {
-        const connection: Connection = await dbConnect();
-        const saved = await EnquiryModel.create(record);
-        return {
-          id: String(saved._id),
-          createdAt: saved.createdAt?.toISOString() ?? new Date().toISOString(),
-        };
+        console.log("[insertEnquiry] Incoming record:", record);
+        try {
+          await dbConnect();
+          console.log("[insertEnquiry] Connected to MongoDB");
+        } catch (connErr) {
+          console.error("[insertEnquiry] DB connection error:", connErr);
+          throw connErr;
+        }
+        try {
+          const saved = await EnquiryModel.create(record);
+          console.log("[insertEnquiry] Saved record ID:", saved._id);
+          return {
+            id: String(saved._id),
+            createdAt: saved.createdAt?.toISOString() ?? new Date().toISOString(),
+          };
+        } catch (saveErr) {
+          console.error("[insertEnquiry] Error saving record to MongoDB:", saveErr);
+          throw saveErr;
+        }
       },
       async setEmailStatus(id, status, error) {
         await dbConnect();

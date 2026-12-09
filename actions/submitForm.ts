@@ -188,10 +188,11 @@ export async function submitForm(
       };
     }
   } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
     console.error("Error processing enquiry submission:", error);
     return {
       success: false,
-      message: "We could not save your enquiry right now. Please try again later or contact us directly at contact@bhardwajinnovations.com.",
+      message: `We could not save your enquiry right now (${detail}). Please try again later or contact us directly at contact@bhardwajinnovations.com.`,
     };
   }
 }
