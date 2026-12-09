@@ -37,6 +37,8 @@ export interface DbDriver {
   ): Promise<void>;
 }
 
+let cachedMongodb: DbDriver | null = null;
+
 /** True when the host should use the MySQL driver (Miles Web setup). */
 export async function getDbDriver(): Promise<DbDriver> {
   // Always returns the MongoDB driver now.
