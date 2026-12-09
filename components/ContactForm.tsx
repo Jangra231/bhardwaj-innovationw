@@ -1,5 +1,8 @@
 "use client";
 
+// This form posts to the `submitForm` server action (actions/submitForm.ts).
+// Storage is in MongoDB; notification email is sent with nodemailer.
+
 import React, { useActionState, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import * as Lucide from "lucide-react";

@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1401 >>
+stream
+0.80 0.15 0.15 RG 3 w 36 36 523 770 re S
+0 0 0 rg
+BT /F2 30 Tf 0.75 0.12 0.12 rg 70 720 Td (DEMO PAMPHLET) Tj ET
+BT /F1 13 Tf 0.25 0.25 0.25 rg 70 686 Td (Placeholder file - replace with the real pamphlet PDF) Tj ET
+BT /F2 20 Tf 0 0 0 rg 70 628 Td (Smart ID Cards) Tj ET
+BT /F1 12 Tf 0 0 0 rg 70 591 Td (Product ID: smart-id-cards) Tj ET
+BT /F1 12 Tf 0 0 0 rg 70 569 Td (Hardware Accessories - product details page) Tj ET
+BT /F1 12 Tf 0 0 0 rg 70 547 Td (Downloaded from: /pamphlets/smart-id-cards.pdf) Tj ET
+BT /F1 12 Tf 0 0 0 rg 70 525 Td (Saved file name: smart-id-cards.pdf) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 473 Td (This is a DEMO pamphlet generated only so the Download Pamphlet \(PDF\)) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 454 Td (button on the product details page can be tested end to end.) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 435 Td () Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 416 Td (To publish the real pamphlet for this page, overwrite this file in) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 397 Td (public/pamphlets/ keeping the exact same file name - no code change) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 378 Td (is needed. To use a different file name instead, edit this product's) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.15 rg 70 359 Td (pamphletUrl line in lib/data/products.ts.) Tj ET
+BT /F2 12 Tf 0.75 0.12 0.12 rg 70 324 Td (*** DEMO FILE - DO NOT SHIP TO CUSTOMERS ***) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001704 00000 n 
+0000001801 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1903
+%%EOF

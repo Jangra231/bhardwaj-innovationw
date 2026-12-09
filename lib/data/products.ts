@@ -3,6 +3,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
   // --- HARDWARE SECTION (6 Products) ---
   {
     id: "basic-magnetic-gps",
+    pamphletUrl: "/pamphlets/basic-magnetic-gps.pdf",
     category: "Hardware",
     title: "Basic GPS / Magnetic GPS Tracker",
     shortDesc:
@@ -57,6 +58,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "ais140-gps-hardware",
+    pamphletUrl: "/pamphlets/ais140-gps-hardware.pdf",
     category: "Hardware",
     title: "AIS140 GPS Hardware",
     shortDesc:
@@ -109,6 +111,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "video-telematics-solutions",
+    pamphletUrl: "/pamphlets/video-telematics-solutions.pdf",
     category: "Hardware",
     title: "Video Telematics Solutions",
 
@@ -165,6 +168,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "personal-pet-wallet-tracker",
+    pamphletUrl: "/pamphlets/personal-pet-wallet-tracker.pdf",
     category: "Hardware",
     title: "Personal / Pet / Wallet Tracker",
 
@@ -219,6 +223,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "fatigue-sensor-solutions",
+    pamphletUrl: "/pamphlets/fatigue-sensor-solutions.pdf",
     category: "Hardware",
     title: "Fatigue Sensor & Solutions",
 
@@ -271,6 +276,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "gps-dash-camera",
+    pamphletUrl: "/pamphlets/gps-dash-camera.pdf",
     category: "Hardware",
     title: "GPS Based Dash Camera",
     shortDesc:
@@ -324,6 +330,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "gps-digital-lock-valuable-transport",
+    pamphletUrl: "/pamphlets/gps-digital-lock-valuable-transport.pdf",
     category: "Hardware",
     title: "GPS Based Digital Lock for Valuable Transport",
 
@@ -377,6 +384,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "iot-hardware-ev-vehicles-batteries",
+    pamphletUrl: "/pamphlets/iot-hardware-ev-vehicles-batteries.pdf",
     category: "Hardware",
     title: "IoT Hardware for EV Vehicles & Batteries",
 
@@ -429,6 +437,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "cctv-dash-cams-security-surveillance",
+    pamphletUrl: "/pamphlets/cctv-dash-cams-security-surveillance.pdf",
     category: "Hardware",
     title: "CCTV & Dash Cams Security & Surveillance Systems",
 
@@ -481,6 +490,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "cable-wire-security-seal-logistics",
+    pamphletUrl: "/pamphlets/cable-wire-security-seal-logistics.pdf",
     category: "Hardware",
     title: "Cable Wire Security Seal for Logistics",
 
@@ -533,6 +543,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "container-seal-logistics-transportation",
+    pamphletUrl: "/pamphlets/container-seal-logistics-transportation.pdf",
     category: "Hardware",
     title: "Container Seal for Logistics & Transportation",
 
@@ -587,6 +598,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
 
   {
     id: "smart-id-cards",
+    pamphletUrl: "/pamphlets/smart-id-cards.pdf",
     category: "Hardware",
     title: "Smart ID Cards",
     shortDesc:
@@ -624,6 +636,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
   },
   {
     id: "pet-tracking-gps",
+    pamphletUrl: "/pamphlets/pet-tracking-gps.pdf",
     category: "Hardware",
     title: "Pet Tracking collar GPS",
     shortDesc:

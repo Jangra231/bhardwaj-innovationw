@@ -229,6 +229,16 @@ export default async function ProductDetailPage({
               >
                 Inquire For Pricing
               </Link>
+              {product.pamphletUrl && (
+                <a
+                  href={product.pamphletUrl}
+                  download
+                  className="flex w-full items-center justify-center gap-2 py-3 bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 hover:border-sky-300 text-sm font-bold rounded-xl transition-all cursor-pointer shadow-sm"
+                >
+                  <Lucide.Download className="h-4 w-4" />
+                  Download Pamphlet (PDF)
+                </a>
+              )}
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ export interface ProductDetail {
   gifUrl?: string;
   videoUrl?: string;
   dashboardPreview?: string;
+  pamphletUrl?: string;
 }
 
 export interface EnquiryInput {

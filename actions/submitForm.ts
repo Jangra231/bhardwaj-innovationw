@@ -1,9 +1,11 @@
 "use server";
 
+
 import { z } from "zod";
 import nodemailer from "nodemailer";
-import dbConnect from "@/lib/mongodb";
-import EnquiryModel, { EnquiryInput, EmailDeliveryStatus } from "@/models/Enquiry";
+import { getDbDriver } from "@/lib/db";
+import type { SavedEnquiry } from "@/lib/db";
+import type { EnquiryInput, EmailDeliveryStatus } from "@/models/Enquiry";
 
 export type SubmitState = {
   success: boolean;
@@ -113,16 +115,13 @@ async function sendNotificationEmail(
 }
 
 async function recordEmailStatus(
-  id: unknown,
+  driver: Awaited<ReturnType<typeof getDbDriver>>,
+  id: string,
   status: EmailDeliveryStatus,
   error?: string,
 ) {
   try {
-    await EnquiryModel.findByIdAndUpdate(id, {
-      emailStatus: status,
-      emailError: error || "",
-      ...(status === "sent" ? { emailedAt: new Date() } : {}),
-    });
+    await driver.setEmailStatus(id, status, error);
   } catch (statusError) {
     console.error("Unable to record enquiry email status:", statusError);
   }
@@ -158,34 +157,34 @@ export async function submitForm(
   const data = parsed.data;
 
   try {
-    await dbConnect();
-    const saved = await EnquiryModel.create(data);
+    const driver = await getDbDriver();
+    const saved: SavedEnquiry = await driver.insertEnquiry(data);
     const savedData = {
       ...data,
-      id: String(saved._id),
-      createdAt: saved.createdAt?.toISOString(),
+      id: saved.id,
+      createdAt: saved.createdAt,
     };
 
     try {
       await sendNotificationEmail(savedData);
-      await recordEmailStatus(saved._id, "sent");
+      await recordEmailStatus(driver, saved.id, "sent");
 
       return {
         success: true,
         message: "Enquiry submitted successfully and sent to our company mailbox. Our team will reach out shortly.",
         data: { ...savedData, emailStatus: "sent" },
-        dbMode: "mongodb",
+        dbMode: driver.mode,
       };
     } catch (emailError) {
       const errorMessage = emailError instanceof Error ? emailError.message : "Unknown SMTP delivery error";
       console.error("SMTP notification failed after enquiry was saved:", emailError);
-      await recordEmailStatus(saved._id, "failed", errorMessage);
+      await recordEmailStatus(driver, saved.id, "failed", errorMessage);
 
       return {
         success: false,
         message: "Your enquiry was saved, but the notification email could not be delivered. Please try again or contact us directly at contact@bhardwajinnovations.com.",
         data: { ...savedData, emailStatus: "failed" },
-        dbMode: "mongodb",
+        dbMode: driver.mode,
       };
     }
   } catch (error) {
