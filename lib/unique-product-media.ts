@@ -244,4 +244,7 @@ export const CONTAIN_PRODUCT_IDS = new Set([
   "blt53-4g-rechargeable-magnet-tracker", // Magnet.jpg — 992x1071
   "bft-10-ble-temperature-humidity-sensor", // humidity.jpeg — 1600x1600
   "tmd004hv-4g-lte-high-voltage-ev-gps-tracker", // BMS.jpeg — 864x1067
+  "bj10-4g-smart-vehicle-tracker", // J10.jpeg — 1200x1600
+  "2g-basic-gps-vehicle-tracker", // 2g.jpeg — 1200x1600
+  "bg50-4g-obd-vehicle-tracker", // OBD.jpg — 1364x768, device fills the frame edge-to-edge so cover crops the unit/barcode
 ]);
