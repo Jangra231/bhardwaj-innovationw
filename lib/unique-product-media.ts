@@ -232,3 +232,16 @@ export const UNIQUE_PRODUCT_MEDIA: Record<string, string[]> = {
 
 export const getUniqueProductMedia = (id: string, fallback: string[]) =>
   UNIQUE_PRODUCT_MEDIA[id] ?? fallback;
+
+/**
+ * Products whose primary photo is a portrait/square white-background studio
+ * shot (not in UNIQUE_PRODUCT_MEDIA, so the raw catalogue image is used).
+ * In the landscape cards `object-cover` crops the device badly, so these
+ * render with `object-contain` on `bg-white` instead — the white photo
+ * background blends seamlessly into the white container.
+ */
+export const CONTAIN_PRODUCT_IDS = new Set([
+  "blt53-4g-rechargeable-magnet-tracker", // Magnet.jpg — 992x1071
+  "bft-10-ble-temperature-humidity-sensor", // humidity.jpeg — 1600x1600
+  "tmd004hv-4g-lte-high-voltage-ev-gps-tracker", // BMS.jpeg — 864x1067
+]);

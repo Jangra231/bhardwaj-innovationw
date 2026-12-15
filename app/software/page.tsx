@@ -71,7 +71,7 @@ export default function SoftwareProductsPage() {
                 className="group flex flex-col justify-between bg-slate-50 hover:bg-white border border-slate-100 hover:border-sky-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-left card-tilt"
               >
                 <Link href={`/software/${product.id}`} className="block">
-                  <div className="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100 media-container">
+                  <div className="relative h-56 bg-white overflow-hidden border-b border-slate-100">
                     <img
                       src={getUniqueProductMedia(product.id, [product.image, ...product.gallery])[0]}
                       alt={product.title}

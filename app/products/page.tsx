@@ -5,7 +5,7 @@ import Link from "next/link";
 import * as Lucide from "lucide-react";
 import { motion } from "motion/react";
 import { PRODUCTS_DATA } from "@/lib/data/products";
-import { getUniqueProductMedia } from "@/lib/unique-product-media";
+import { CONTAIN_PRODUCT_IDS, getUniqueProductMedia } from "@/lib/unique-product-media";
 
 export default function ProductsPage() {
   const hardwarePreview = PRODUCTS_DATA.filter(p => p.category === "Hardware");
@@ -29,6 +29,7 @@ export default function ProductsPage() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {products.map((product, idx) => {
           const productVisual = getUniqueProductMedia(product.id, [product.image, ...product.gallery])[0];
+          const isContainImage = CONTAIN_PRODUCT_IDS.has(product.id);
 
           return (
           <motion.div
@@ -41,13 +42,13 @@ export default function ProductsPage() {
             className="group flex flex-col justify-between bg-slate-50 hover:bg-white border border-slate-100 hover:border-sky-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-left card-tilt"
           >
             <Link href={`/products/${product.id}`} className="block">
-                <div className="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100 media-container">
+                <div className="relative h-56 bg-white overflow-hidden border-b border-slate-100">
                 <img
                   src={productVisual}
                   alt={product.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${isContainImage ? "object-contain p-4" : "object-cover"}`}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-slate-950/30 via-transparent to-transparent"></div>
+
                 <div className="absolute top-4 right-4">
                   <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-[10px] font-bold text-sky-600 uppercase tracking-widest rounded-full shadow-sm">
                     {product.category}

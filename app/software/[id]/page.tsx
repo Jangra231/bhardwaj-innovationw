@@ -132,7 +132,7 @@ export default async function SoftwareProductDetailPage({
               )}
 
               {/* GIF Preview */}
-              {product.gifUrl && (
+              {product.gifUrl && productVisuals[2] && (
                 <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg">
                   <div className="aspect-video bg-slate-100 relative">
                     <img
@@ -147,7 +147,7 @@ export default async function SoftwareProductDetailPage({
 
               {/* Image Gallery Grid */}
               <div className="grid sm:grid-cols-3 gap-6">
-                {productVisuals.slice(3, 6).map((imgUrl, idx) => (
+                {(productVisuals.length >= 5 ? productVisuals.slice(3, 6) : productVisuals.slice(1, 3)).map((imgUrl, idx) => (
                   <div
                     key={idx}
                     className="group relative h-44 rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]"
@@ -249,10 +249,11 @@ export default async function SoftwareProductDetailPage({
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               {relatedProducts.map((rp) => {
-                const relatedVisual = getUniqueProductMedia(rp.id, [
+                const relatedMedia = getUniqueProductMedia(rp.id, [
                   rp.image,
                   ...rp.gallery,
-                ])[6];
+                ]);
+                const relatedVisual = relatedMedia[6] ?? relatedMedia[0] ?? rp.image;
 
                 return (
                   <Link
@@ -260,7 +261,7 @@ export default async function SoftwareProductDetailPage({
                     href={`/software/${rp.id}`}
                     className="group bg-white rounded-xl border border-slate-100 hover:border-sky-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
                   >
-                    <div className="h-40 overflow-hidden relative">
+                    <div className="h-40 overflow-hidden relative bg-white">
                       <img
                         src={relatedVisual}
                         alt={rp.title}

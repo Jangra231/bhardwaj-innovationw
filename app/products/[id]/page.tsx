@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import * as Lucide from "lucide-react";
 import { PRODUCTS_DATA } from "@/lib/data/products";
-import { getUniqueProductMedia } from "@/lib/unique-product-media";
+import { CONTAIN_PRODUCT_IDS, getUniqueProductMedia } from "@/lib/unique-product-media";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
@@ -39,6 +39,7 @@ export default async function ProductDetailPage({
     product.image,
     ...product.gallery,
   ]);
+  const isContainImage = CONTAIN_PRODUCT_IDS.has(product.id);
 
   return (
     <div className="relative">
@@ -47,9 +48,9 @@ export default async function ProductDetailPage({
         {/* Page-specific visual background */}
         <div className="absolute inset-0 z-0">
           <img
-            src={productVisuals[0]}
-            alt={`${product.title} in use`}
-            className="w-full h-full object-cover object-center opacity-35"
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=1200"
+            alt="Corporate Hardware Laboratory"
+            className="w-full h-full object-cover object-center opacity-25"
           />
           <div className="absolute inset-0 bg-linear-to-r from-slate-950 via-slate-950/85 to-slate-950/60"></div>
           <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-transparent to-transparent"></div>
@@ -108,6 +109,14 @@ export default async function ProductDetailPage({
               <h3 className="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3">
                 Product Gallery & Operational Preview
               </h3>
+              {/* Main device photo — contain for white-bg studio shots, cover otherwise */}
+              <div className="mb-10 aspect-[4/3] sm:aspect-video max-w-2xl rounded-2xl mx-auto bg-white flex items-center justify-center shadow-md border border-slate-100 overflow-hidden">
+                <img
+                  src={productVisuals[0]}
+                  alt={`${product.title} photo`}
+                  className={isContainImage ? "h-full w-full object-contain p-2 sm:p-4" : "h-full w-full object-cover"}
+                />
+              </div>
               
               {/* Main Video Preview */}
               {product.videoUrl && (
@@ -132,7 +141,7 @@ export default async function ProductDetailPage({
               )}
 
               {/* GIF Preview */}
-              {product.gifUrl && (
+              {product.gifUrl && productVisuals[2] && (
                 <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg">
                   <div className="aspect-video bg-slate-100 relative">
                     <img
@@ -147,7 +156,7 @@ export default async function ProductDetailPage({
 
               {/* Image Gallery Grid */}
               <div className="grid sm:grid-cols-3 gap-6">
-                {productVisuals.slice(3, 6).map((imgUrl, idx) => (
+                {(productVisuals.length >= 5 ? productVisuals.slice(3, 6) : productVisuals.slice(1, 3)).map((imgUrl, idx) => (
                   <div
                     key={idx}
                     className="group relative h-44 rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]"
@@ -259,10 +268,12 @@ export default async function ProductDetailPage({
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               {relatedProducts.map((rp) => {
-                const relatedVisual = getUniqueProductMedia(rp.id, [
+                const relatedMedia = getUniqueProductMedia(rp.id, [
                   rp.image,
                   ...rp.gallery,
-                ])[6];
+                ]);
+                const relatedVisual = relatedMedia[6] ?? relatedMedia[0] ?? rp.image;
+                const isContainRelated = CONTAIN_PRODUCT_IDS.has(rp.id);
 
                 return (
                   <Link
@@ -270,11 +281,13 @@ export default async function ProductDetailPage({
                     href={`/products/${rp.id}`}
                     className="group bg-white rounded-xl border border-slate-100 hover:border-sky-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
                   >
-                    <div className="h-40 overflow-hidden relative">
+                    <div className="h-40 overflow-hidden relative bg-white">
                       <img
                         src={relatedVisual}
                         alt={rp.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                          isContainRelated ? "object-contain p-3" : "object-cover"
+                        }`}
                       />
                     </div>
                     <div className="p-4">

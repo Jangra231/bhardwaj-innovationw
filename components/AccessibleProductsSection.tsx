@@ -5,7 +5,7 @@ import Link from "next/link";
 import * as Lucide from "lucide-react";
 import { motion } from "motion/react";
 import { PRODUCTS_DATA } from "@/lib/data/products";
-import { getUniqueProductMedia } from "@/lib/unique-product-media";
+import { CONTAIN_PRODUCT_IDS, getUniqueProductMedia } from "@/lib/unique-product-media";
 
 type HomeCarouselItem = { type: "product"; item: (typeof PRODUCTS_DATA)[number] };
 
@@ -325,6 +325,7 @@ export default function AccessibleProductsSection() {
                 const sourceIndex = cardIndex % itemCount;
                 const item = entry.item;
                 const image = getImage(entry);
+                const isContainImage = CONTAIN_PRODUCT_IDS.has(item.id);
                 const href = `/products/${item.id}`;
                 const fallbackImage = "/media/carousel/ev-iot.jpg";
 
@@ -343,7 +344,7 @@ export default function AccessibleProductsSection() {
                       flex: "0 0 clamp(270px, 76vw, 310px)",
                     }}
                   >
-                    <div className="relative h-48 shrink-0 overflow-hidden bg-slate-100">
+                    <div className="relative h-48 shrink-0 overflow-hidden bg-white">
                       <img
                         src={image}
                         alt={`Product: ${item.title}`}
@@ -354,9 +355,9 @@ export default function AccessibleProductsSection() {
                             event.currentTarget.src = fallbackImage;
                           }
                         }}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${isContainImage ? "object-contain p-3" : "object-cover"}`}
                       />
-                      <div className="absolute inset-0 bg-linear-to-t from-slate-950/65 via-slate-950/10 to-transparent" />
+                      
                       <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/65 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-sm">
                         <Lucide.Package className="h-3.5 w-3.5 text-sky-300" />
                         {entry.item.category}
